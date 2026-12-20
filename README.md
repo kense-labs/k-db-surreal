@@ -1,6 +1,6 @@
 # k-db-surreal
 
-K0651 · 多模型数据库 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0651 · 多模型数据库 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 SurrealDB 多租户命名空间/数据库表查询器，要求先选定有效 ns 与 db，再按表号与分页上限检索记录。
 
@@ -11,7 +11,7 @@ SurrealDB 多租户命名空间/数据库表查询器，要求先选定有效 ns
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import db_surreal;`：
 
 ```sh
-k add kense-labs/k-db-surreal --version "^0.1.0"
+k add kense-labs/k-db-surreal --version "^0.1.1"
 k lock
 k audit
 ```
