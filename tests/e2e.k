@@ -14,5 +14,13 @@ fn main() {
     let bad = db_surreal::query_table(unset, 2, 10, 5);
     assert(!bad.ok && bad.rc == 1 && bad.req_id == 2);
     assert(db_surreal::surreal_diagnostic(bad.rc) == "namespace or database not selected");
+    // diagnostic coverage
+    assert(db_surreal::surreal_diagnostic(0) == "ok");
+    assert(db_surreal::surreal_diagnostic(1) == "namespace or database not selected");
+    assert(db_surreal::surreal_diagnostic(99) == "invalid table id or page limit");
+    assert(db_surreal::surreal_diagnostic(-1) == "invalid table id or page limit");
+    // edge coverage
+    let inv = db_surreal::query_table(s, 0, 10, 5);
+    assert(!inv.ok && inv.rc == 2 && inv.req_id == 0);
     print("E2E OK");
 }
