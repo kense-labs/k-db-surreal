@@ -1,4 +1,4 @@
-namespace core;
+namespace db_surreal_core;
 
 import std;
 

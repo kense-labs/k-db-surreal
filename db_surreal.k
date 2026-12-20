@@ -1,7 +1,7 @@
 namespace db_surreal;
 
 import std;
-import .internal.core;
+import .internal.db_surreal_core;
 
 struct SurrealSession {
     ns_id:   i64     = 0,
@@ -54,5 +54,5 @@ fn query_table(sess: SurrealSession&, req_id: i64, tbl_id: i64, limit: i64) -> T
             total += sess.rec_val[i];
         }
     }
-    return TablePage { ok: true, rc: 0, req_id: req_id, rows: core::min_i64(rows, limit), sum_vals: total };
+    return TablePage { ok: true, rc: 0, req_id: req_id, rows: db_surreal_core::min_i64(rows, limit), sum_vals: total };
 }
