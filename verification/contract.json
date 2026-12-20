@@ -1,0 +1,8 @@
+{
+  "scope": "SurrealDB 多租户命名空间/数据库表查询器，要求先选定有效 ns 与 db，再按表号与分页上限检索记录。",
+  "domain": "ns 0..2、db 0..2、table_id 0..2 与 limit 0..2 共 36 组多租户查询。",
+  "mutant": [
+    "    if sess.ns_id <= 0 || sess.db_id <= 0 {",
+    "    if sess.ns_id <= 0 && sess.db_id <= 0 {"
+  ]
+}
